@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập chương 1. Cấu tạo nguyên tử (Hoá học 10)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        .chem-icon {
+            width: 32px;
+            height: 32px;
+            opacity: 0.5;
+        }
+
+        .quiz-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background-color: #fafcff;
+        }
+
+        .option {
+            display: block;
+            padding: 0.75rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+        }
+
+        .option.selected {
+            background-color: #c7d2fe;
+            border-color: #6366f1;
+            font-weight: 500;
+        }
+        
+        .option.correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+        }
+
+        .option.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        .short-answer-input {
+            width: 100px;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem;
+        }
+
+        .true-false-option {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+        }
+
+        .true-false-option.selected-true {
+            background-color: #a7f3d0;
+            border-color: #10b981;
+        }
+
+        .true-false-option.selected-false {
+            background-color: #fecaca;
+            border-color: #f87171;
+        }
+
+        /* Thanh tiến độ */
+        .progress-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .progress-item {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+        .progress-item:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+        }
+        .progress-item.answered {
+            background-color: #22c55e;
+            color: white;
+            border-color: #16a34a;
+        }
+        .explanation {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            border-left: 4px solid #6366f1;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 text-slate-800">
+
+    <div id="app" class="max-w-4xl mx-auto p-4 md:p-8">
+        <!-- Màn hình bắt đầu -->
+        <div id="start-screen" class="quiz-container text-center">
+            <div class="flex justify-center items-center gap-4 mb-4">
+                <svg class="chem-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.723 3.652c.26.15.42.422.42.723v10.536c0 .4-.24.764-.6.924l-6.195 2.753a1.25 1.25 0 0 1-1.21 0L5.044 18.585a1.11 1.11 0 0 1-.601-.924V7.126a1.25 1.25 0 0 1 .78-1.157l6.22-3.11A1.25 1.25 0 0 1 12 2.75a1.25 1.25 0 0 1 .596.143l2.404 1.202 3.723-.443ZM8.322 8.013l-1.42 2.46 1.42 2.46h2.84l1.42-2.46-1.42-2.46H8.322Zm5.277 0 2.368 4.102-2.368 4.101h-3.414l-1.42-2.46 2.13-3.69 2.124-3.69h.58Zm-3.997 1.23 1.42 2.46-1.42 2.46h-2.84l-1.42-2.46 1.42-2.46h2.84Z"/></svg>
+                <h1 class="text-3xl font-bold text-indigo-700">Ôn tập chương 1. Cấu tạo nguyên tử</h1>
+            </div>
+            <p class="text-slate-600 mb-6">Môn: Hóa học 10 | Thời gian làm bài: 50 phút</p>
+            
+            <div class="mb-6 max-w-sm mx-auto">
+                <label for="studentName" class="block text-left mb-2 font-medium">Họ và tên học sinh:</label>
+                <input type="text" id="studentName" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Nguyễn Văn A">
+                <label for="studentClass" class="block text-left mt-4 mb-2 font-medium">Lớp:</label>
+                <input type="text" id="studentClass" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="10A1">
+            </div>
+
+            <p class="mb-4 font-medium">Chọn một đề để bắt đầu:</p>
+            <div class="flex justify-center gap-4 mb-8">
+                <button onclick="startQuiz(1)" class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition-transform transform hover:scale-105">Đề số 1</button>
+                <button onclick="startQuiz(2)" class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow-md hover:bg-purple-700 transition-transform transform hover:scale-105">Đề số 2</button>
+                <button onclick="startQuiz(3)" class="px-6 py-3 bg-teal-600 text-white font-semibold rounded-lg shadow-md hover:bg-teal-700 transition-transform transform hover:scale-105">Đề số 3</button>
+            </div>
+            
+            <button id="resume-button" onclick="resumeQuiz()" class="hidden px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700">Tiếp tục bài làm cũ</button>
+
+            <footer class="mt-12 text-sm text-slate-500">
+                Sản phẩm tạo bởi Cô Nguyễn Thị Minh Thanh – THPT Võ Thị Sáu – Tp.Hồ Chí Minh
+            </footer>
+        </div>
+        
+        <!-- Màn hình làm bài -->
+        <div id="quiz-screen" class="hidden">
+            <header class="quiz-container mb-6 flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold text-indigo-700">Ôn tập chương 1. Cấu tạo nguyên tử</h1>
+                    <p class="text-slate-600">Đề số: <span id="quiz-set-number" class="font-semibold"></span></p>
+                </div>
+                <div class="text-center">
+                    <div class="text-slate-600">Thời gian còn lại</div>
+                    <div id="timer" class="text-3xl font-bold text-red-500">50:00</div>
+                </div>
+            </header>
+            
+            <!-- Thanh tiến độ -->
+            <div id="progress-bar-container" class="quiz-container mb-4 sticky top-4 z-10 bg-white/80 backdrop-blur-sm">
+                <!-- Nội dung thanh tiến độ sẽ được chèn vào đây -->
+            </div>
+
+            <div id="quiz-content" class="quiz-container">
+                <!-- Nội dung câu hỏi sẽ được chèn vào đây -->
+            </div>
+
+            <div class="mt-8 flex justify-center">
+                <button onclick="submitQuiz()" class="px-8 py-4 bg-green-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-green-700 transition-transform transform hover:scale-105">Hoàn thành bài làm</button>
+            </div>
+             <footer class="mt-12 text-sm text-slate-500 text-center">
+                Sản phẩm tạo bởi Cô Nguyễn Thị Minh Thanh – THPT Võ Thị Sáu – Tp.Hồ Chí Minh
+            </footer>
+        </div>
+
+        <!-- Màn hình kết quả -->
+        <div id="result-screen" class="hidden quiz-container">
+            <h2 class="text-3xl font-bold text-center text-indigo-700 mb-4">Kết quả bài làm</h2>
+            <div id="score" class="text-center text-4xl font-bold mb-6"></div>
+            <div id="feedback-table" class="border border-slate-200 rounded-lg p-4 mb-6">
+                <!-- Bảng nhận xét sẽ được chèn vào đây -->
+            </div>
+            <div class="flex justify-center gap-4">
+                <button onclick="restartQuiz()" class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700">Làm lại</button>
+                <button onclick="reviewAnswers()" class="px-6 py-3 bg-gray-600 text-white font-semibold rounded-lg shadow-md hover:bg-gray-700">Xem lại đáp án</button>
+            </div>
+        </div>
+
+        <!-- Màn hình xem lại đáp án -->
+        <div id="review-screen" class="hidden">
+            <header class="quiz-container mb-6 flex justify-between items-center">
+                 <h1 class="text-2xl font-bold text-indigo-700">Đáp án chi tiết</h1>
+                 <button onclick="backToResult()" class="px-4 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700">Quay lại kết quả</button>
+            </header>
+            <div id="review-content" class="quiz-container">
+                 <!-- Nội dung đáp án sẽ được chèn vào đây -->
+            </div>
+        </div>
+
+        <!-- Modal cảnh báo nộp bài thiếu -->
+        <div id="warning-modal" class="hidden fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50">
+            <div class="bg-white p-8 rounded-lg shadow-2xl max-w-md w-full text-center">
+                <h3 class="text-2xl font-bold text-amber-600 mb-4">Cảnh báo!</h3>
+                <p class="text-slate-700 mb-6">Bạn vẫn chưa hoàn thành các câu sau:</p>
+                <p id="unanswered-questions" class="font-bold text-lg mb-6"></p>
+                <p class="text-slate-600 mb-8">Bạn có chắc chắn muốn nộp bài không?</p>
+                <div class="flex justify-center gap-4">
+                    <button onclick="confirmSubmission()" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">Vẫn nộp bài</button>
+                    <button onclick="closeModal()" class="px-6 py-2 bg-gray-300 text-slate-800 rounded-lg hover:bg-gray-400">Quay lại làm bài</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DỮ LIỆU CÂU HỎI ---
+        const quizData = {
+            1: { // Đề 1
+                part1: [
+                    { q: "Nguyên tử được cấu tạo bởi các loại hạt cơ bản nào?", o: ["Proton, neutron, electron", "Proton, neutron", "Electron, nơtron", "Proton, electron"], a: 0, topic: "Thành phần nguyên tử", explanation: "Theo thuyết cấu tạo nguyên tử hiện đại, nguyên tử gồm vỏ electron (mang điện tích âm) và hạt nhân. Hạt nhân được cấu tạo từ các hạt proton (mang điện tích dương) và neutron (không mang điện)." },
+                    { q: "Hạt nhân nguyên tử được cấu tạo bởi:", o: ["Proton", "Neutron", "Proton và neutron", "Electron"], a: 2, topic: "Thành phần nguyên tử", explanation: "Hạt nhân nguyên tử nằm ở tâm nguyên tử, gồm các hạt proton và neutron. Electron thuộc lớp vỏ nguyên tử." },
+                    { q: "Trong nguyên tử, hạt mang điện tích âm là:", o: ["Proton", "Neutron", "Electron", "Hạt nhân"], a: 2, topic: "Thành phần nguyên tử", explanation: "Electron mang điện tích quy ước là -1, proton mang điện tích +1, neutron không mang điện. Hạt nhân chứa proton nên mang điện tích dương." },
+                    { q: "Khối lượng của electron so với khối lượng của proton và neutron thì:", o: ["Lớn hơn rất nhiều", "Xấp xỉ bằng nhau", "Nhỏ hơn rất nhiều", "Bằng một nửa"], a: 2, topic: "Thành phần nguyên tử", explanation: "Khối lượng của proton và neutron xấp xỉ 1 amu, trong khi khối lượng electron chỉ khoảng 0,00055 amu, nhỏ hơn rất nhiều (khoảng 1840 lần)." },
+                    { q: "Nhà khoa học nào đã phát hiện ra hạt nhân nguyên tử qua thí nghiệm bắn phá lá vàng mỏng?", o: ["J. J. Thomson", "E. Rutherford", "R. A. Millikan", "J. Chadwick"], a: 1, topic: "Lịch sử khám phá nguyên tử", explanation: "Năm 1911, E. Rutherford đã tiến hành thí nghiệm bắn chùm tia alpha vào lá vàng mỏng và quan sát thấy hầu hết các hạt alpha đi thẳng, một số ít bị lệch và một số rất ít bị bật ngược lại, từ đó kết luận nguyên tử có cấu tạo rỗng và hạt nhân mang điện tích dương ở tâm." },
+                    { q: "Nguyên tử trung hoà về điện vì:", o: ["Số proton > số electron", "Số proton < số electron", "Số proton = số electron", "Số proton = số neutron"], a: 2, topic: "Thành phần nguyên tử", explanation: "Nguyên tử trung hòa về điện vì tổng điện tích dương của các hạt proton trong hạt nhân bằng tổng điện tích âm của các hạt electron ở lớp vỏ. Điều này tương đương với việc số proton bằng số electron." },
+                    { q: "Số hiệu nguyên tử (Z) cho biết thông tin nào sau đây?", o: ["Số neutron trong hạt nhân", "Tổng số proton và neutron", "Số proton trong hạt nhân và số electron ở vỏ", "Khối lượng nguyên tử"], a: 2, topic: "Nguyên tố hóa học", explanation: "Số hiệu nguyên tử Z là đại lượng đặc trưng cho một nguyên tố hóa học, Z = số proton = số electron (khi nguyên tử trung hòa)." },
+                    { q: "Số khối (A) của một nguyên tử được tính bằng công thức nào?", o: ["A = P + E", "A = P + N", "A = N - P", "A = Z - N"], a: 1, topic: "Nguyên tố hóa học", explanation: "Số khối A là tổng số hạt trong hạt nhân, A = Số proton (P) + Số neutron (N)." },
+                    { q: "Đồng vị là những nguyên tử có cùng số... nhưng khác số...", o: ["proton, neutron", "neutron, proton", "electron, proton", "neutron, electron"], a: 0, topic: "Đồng vị", explanation: "Đồng vị là những nguyên tử của cùng một nguyên tố hóa học (cùng số proton Z) nhưng có số neutron khác nhau, do đó số khối A của chúng khác nhau." },
+                    { q: "Kí hiệu nguyên tử của nguyên tố X có Z=13 và A=27 là:", o: ["¹³₂₇X", "²⁷₁₃X", "₁₃X²⁷", "²⁷X₁₃"], a: 1, topic: "Kí hiệu nguyên tử", explanation: "Kí hiệu nguyên tử được viết theo dạng ᴬZX, với A là số khối (viết ở trên, bên trái) và Z là số hiệu nguyên tử (viết ở dưới, bên trái). Do đó, kí hiệu đúng là ²⁷₁₃X." },
+                    { q: "Lớp electron thứ 3 (lớp M) có tối đa bao nhiêu electron?", o: ["2", "8", "18", "32"], a: 2, topic: "Lớp và phân lớp electron", explanation: "Số electron tối đa trong lớp thứ n (với n ≤ 4) được tính bằng công thức 2n². Với lớp thứ 3 (n=3), số electron tối đa là 2 * 3² = 18." },
+                    { q: "Phân lớp p chứa tối đa bao nhiêu electron?", o: ["2", "6", "10", "14"], a: 1, topic: "Lớp và phân lớp electron", explanation: "Phân lớp p có 3 orbital, mỗi orbital chứa tối đa 2 electron. Vậy phân lớp p chứa tối đa 3 * 2 = 6 electron." },
+                    { q: "Cấu hình electron của nguyên tử Na (Z=11) là:", o: ["1s²2s²2p⁶3s¹", "1s²2s²2p⁵3s²", "1s²2s²2p⁶3s²", "1s²2s²2p⁷"], a: 0, topic: "Cấu hình electron", explanation: "Với Z=11, ta phân bố 11 electron theo thứ tự mức năng lượng tăng dần: 1s có 2e, 2s có 2e, 2p có 6e, và 3s có 1e. Vậy cấu hình là 1s²2s²2p⁶3s¹." },
+                    { q: "Nguyên tử có 8 electron ở lớp ngoài cùng (trừ He) thuộc loại nguyên tố nào?", o: ["Kim loại", "Phi kim", "Khí hiếm", "Á kim"], a: 2, topic: "Cấu hình electron và tính chất", explanation: "Các nguyên tử có 8 electron ở lớp ngoài cùng có cấu hình electron bão hòa, rất bền vững, khó tham gia phản ứng hóa học. Chúng là các nguyên tố khí hiếm." },
+                    { q: "Orbital s có hình dạng gì?", o: ["Hình cầu", "Hình số tám nổi", "Hình hoa thị", "Phức tạp"], a: 0, topic: "Orbital nguyên tử", explanation: "Orbital s (AO s) có dạng hình cầu, tâm là hạt nhân nguyên tử." },
+                    { q: "Theo nguyên lí Pauli, một orbital chứa tối đa bao nhiêu electron?", o: ["1", "2", "3", "4"], a: 1, topic: "Quy tắc viết cấu hình electron", explanation: "Nguyên lí Pauli phát biểu: 'Trên một orbital chỉ có thể chứa tối đa 2 electron và hai electron này phải có chiều tự quay khác nhau'." },
+                    { q: "Nguyên tử Al (Z=13) có bao nhiêu electron độc thân ở trạng thái cơ bản?", o: ["0", "1", "2", "3"], a: 1, topic: "Cấu hình electron", explanation: "Cấu hình electron của Al (Z=13) là 1s²2s²2p⁶3s²3p¹. Electron cuối cùng nằm trên phân lớp 3p, chiếm 1 orbital duy nhất, do đó có 1 electron độc thân." },
+                    { q: "Nguyên tử có Z=16. Đây là nguyên tố:", o: ["Kim loại", "Phi kim", "Khí hiếm", "Kim loại kiềm"], a: 1, topic: "Cấu hình electron và tính chất", explanation: "Cấu hình e của nguyên tử có Z=16 (S) là 1s²2s²2p⁶3s²3p⁴. Lớp ngoài cùng có 6 electron, đây là đặc điểm của một phi kim (có xu hướng nhận thêm 2e để đạt cấu hình bền)." },
+                ],
+                part2: [
+                    { 
+                        q: "Xét nguyên tử ¹⁶₈O. Cho các phát biểu sau:",
+                        s: [
+                            { text: "Nguyên tử có 8 proton, 8 neutron và 8 electron.", a: true, topic: "Thành phần nguyên tử", explanation: "Z=8 nên có 8p, 8e. Số n = A - Z = 16 - 8 = 8." },
+                            { text: "Điện tích hạt nhân của nguyên tử là +8.", a: true, topic: "Nguyên tố hóa học", explanation: "Điện tích hạt nhân = +Z. Với Z=8, điện tích hạt nhân là +8." },
+                            { text: "Cấu hình electron của nguyên tử là 1s²2s²2p⁴.", a: true, topic: "Cấu hình electron", explanation: "Phân bố 8 electron vào các phân lớp theo mức năng lượng tăng dần." },
+                            { text: "Trong tự nhiên, Oxygen chỉ có duy nhất đồng vị ¹⁶O.", a: false, topic: "Đồng vị", explanation: "Oxygen có các đồng vị bền khác như ¹⁷O và ¹⁸O." }
+                        ]
+                    },
+                    {
+                        q: "Xét các nguyên lí và quy tắc sắp xếp electron vào vỏ nguyên tử:",
+                        s: [
+                            { text: "Các electron được xếp vào các mức năng lượng từ cao đến thấp.", a: false, topic: "Quy tắc viết cấu hình electron", explanation: "Nguyên lí vững bền: electron chiếm các mức năng lượng từ thấp đến cao." },
+                            { text: "Một orbital có thể chứa tối đa 3 electron.", a: false, topic: "Quy tắc viết cấu hình electron", explanation: "Nguyên lí Pauli: một orbital chứa tối đa 2 electron." },
+                            { text: "Các electron có xu hướng điền vào các orbital sao cho số electron độc thân là lớn nhất.", a: true, topic: "Quy tắc viết cấu hình electron", explanation: "Đây là nội dung của quy tắc Hund." },
+                            { text: "Các electron trong cùng một lớp có năng lượng bằng nhau.", a: false, topic: "Lớp và phân lớp electron", explanation: "Các electron trên cùng một PHÂN LỚP có năng lượng bằng nhau. Các phân lớp khác nhau trong cùng một lớp có năng lượng khác nhau (ví dụ 2s và 2p)." }
+                        ]
+                    },
+                    {
+                        q: "Cho nguyên tố X có Z = 17. Các nhận định về X là:",
+                        s: [
+                            { text: "X có 17 proton và 17 electron.", a: true, topic: "Thành phần nguyên tử", explanation: "Z=17 nên X có 17 proton và 17 electron." },
+                            { text: "Lớp ngoài cùng của X có 7 electron.", a: true, topic: "Cấu hình electron và tính chất", explanation: "Cấu hình e: 1s²2s²2p⁶3s²3p⁵. Lớp ngoài cùng (lớp 3) có 2+5=7 electron." },
+                            { text: "X là một nguyên tố kim loại điển hình.", a: false, topic: "Cấu hình electron và tính chất", explanation: "Có 7 electron lớp ngoài cùng, X là một phi kim điển hình (halogen)." },
+                            { text: "X có xu hướng nhận 1 electron để đạt cấu hình bền vững của khí hiếm.", a: true, topic: "Cấu hình electron và tính chất", explanation: "Nhận 1 electron sẽ làm lớp ngoài cùng có 8 electron, đạt cấu hình bền của khí hiếm Ar." }
+                        ]
+                    },
+                    {
+                        q: "Xét về các đồng vị của một nguyên tố hóa học:",
+                        s: [
+                            { text: "Các đồng vị có cùng số hiệu nguyên tử Z.", a: true, topic: "Đồng vị", explanation: "Đây là định nghĩa của đồng vị, cùng Z nên cùng là một nguyên tố." },
+                            { text: "Các đồng vị có số khối A khác nhau.", a: true, topic: "Đồng vị", explanation: "Đồng vị khác nhau về số neutron, do đó khác nhau về số khối A = Z + N." },
+                            { text: "Các đồng vị có tính chất hóa học tương tự nhau.", a: true, topic: "Đồng vị", explanation: "Tính chất hóa học chủ yếu do cấu hình electron quyết định. Cùng Z nên cùng số e, do đó tính chất hóa học tương tự." },
+                            { text: "Nguyên tử khối trung bình của một nguyên tố luôn là một số nguyên.", a: false, topic: "Đồng vị", explanation: "Nguyên tử khối trung bình là giá trị trung bình có trọng số theo tỉ lệ phần trăm các đồng vị, thường là số thập phân (ví dụ Cl là 35,5)." }
+                        ]
+                    }
+                ],
+                part3: [
+                    { q: "Nguyên tử X có tổng số hạt cơ bản (p, n, e) là 40. Trong đó số hạt mang điện nhiều hơn số hạt không mang điện là 12. Số hạt neutron trong X là bao nhiêu?", a: "14", topic: "Bài toán tổng số hạt", explanation: "Ta có hệ phương trình: (1) 2P + N = 40 (vì P=E) và (2) 2P - N = 12. Cộng (1) và (2) vế theo vế ta được 4P = 52 => P = 13. Thay P=13 vào (1) ta có 2*13 + N = 40 => N = 14." },
+                    { q: "Trong tự nhiên, Copper (Cu) có hai đồng vị là ⁶³Cu (chiếm 73%) và ⁶⁵Cu. Nguyên tử khối trung bình của Cu là bao nhiêu? (Làm tròn đến 1 chữ số thập phân)", a: "63.5", topic: "Đồng vị", explanation: "Phần trăm ⁶⁵Cu là 100% - 73% = 27%. Nguyên tử khối trung bình = (63 * 73 + 65 * 27) / 100 = 63.54 ≈ 63,5." },
+                    { q: "Nguyên tử của nguyên tố X có cấu hình electron lớp ngoài cùng là 3s²3p³. Tổng số electron trong nguyên tử X là bao nhiêu?", a: "15", topic: "Cấu hình electron", explanation: "Lớp ngoài cùng là lớp thứ 3. Các lớp bên trong đã bão hòa: 1s²2s²2p⁶. Tổng số electron = 2 + 2 + 6 + 2 + 3 = 15." },
+                    { q: "Một nguyên tử có Z=19. Số lớp electron của nguyên tử này là bao nhiêu?", a: "4", topic: "Cấu hình electron", explanation: "Cấu hình electron của nguyên tố có Z=19 (K) là 1s²2s²2p⁶3s²3p⁶4s¹. Electron cuối cùng điền vào lớp thứ 4, vậy nguyên tử có 4 lớp electron." },
+                    { q: "Số orbital trong phân lớp d là bao nhiêu?", a: "5", topic: "Lớp và phân lớp electron", explanation: "Phân lớp s có 1 orbital, phân lớp p có 3 orbital, phân lớp d có 5 orbital, và phân lớp f có 7 orbital." },
+                    { q: "Cho các phát biểu sau:<br>(1) Hầu hết khối lượng nguyên tử tập trung ở hạt nhân.<br>(2) Hầu hết không gian của nguyên tử là vùng vỏ electron.<br>(3) Đường kính nguyên tử lớn hơn đường kính hạt nhân khoảng 1000 lần.<br>(4) Proton và neutron có khối lượng gần bằng nhau.<br>Số phát biểu đúng là:", a: "3", topic: "Thành phần nguyên tử", explanation: "Phát biểu (1), (2), (4) là đúng. Phát biểu (3) sai, đường kính nguyên tử lớn hơn đường kính hạt nhân khoảng 10.000 lần. Vậy có 3 phát biểu đúng." },
+                ]
+            },
+            2: { // Đề 2
+                 part1: [
+                    { q: "Phát biểu nào sau đây không đúng về nguyên tử?", o: ["Nguyên tử có cấu tạo rỗng.", "Vỏ nguyên tử mang điện tích âm.", "Hạt nhân nguyên tử mang điện tích dương.", "Khối lượng nguyên tử tập trung chủ yếu ở vỏ."], a: 3, topic: "Thành phần nguyên tử", explanation: "Khối lượng của electron rất nhỏ không đáng kể so với khối lượng proton và neutron. Do đó, khối lượng nguyên tử tập trung chủ yếu ở hạt nhân." },
+                    { q: "Trong hạt nhân nguyên tử, loại hạt không mang điện là:", o: ["Electron", "Proton", "Neutron", "Positron"], a: 2, topic: "Thành phần nguyên tử", explanation: "Hạt nhân chứa proton (điện tích +1) và neutron (không mang điện)." },
+                    { q: "Điện tích của hạt proton theo quy ước là:", o: ["-1", "+1", "0", "+2"], a: 1, topic: "Thành phần nguyên tử", explanation: "Điện tích của proton là +1, electron là -1, neutron là 0." },
+                    { q: "Nguyên tố hóa học là tập hợp các nguyên tử có cùng:", o: ["Số neutron", "Số khối", "Điện tích hạt nhân", "Khối lượng"], a: 2, topic: "Nguyên tố hóa học", explanation: "Định nghĩa: Nguyên tố hóa học là tập hợp các nguyên tử có cùng điện tích hạt nhân (cùng số proton Z)." },
+                    { q: "Số đơn vị điện tích hạt nhân của nguyên tử Al (Z=13) là:", o: ["13", "+13", "27", "+27"], a: 0, topic: "Nguyên tố hóa học", explanation: "Số hiệu nguyên tử Z=13, do đó số đơn vị điện tích hạt nhân là 13." },
+                    { q: "Nguyên tử ¹²₆C và ¹⁴₆C được gọi là hai ... của nhau.", o: ["nguyên tố", "đồng vị", "đồng phân", "đồng khối"], a: 1, topic: "Đồng vị", explanation: "Hai nguyên tử này có cùng số proton (Z=6) nhưng khác số neutron (6 và 8), do đó chúng là đồng vị của nhau." },
+                    { q: "Một nguyên tử có 15 proton và 16 neutron. Số khối của nguyên tử đó là:", o: ["15", "16", "31", "1"], a: 2, topic: "Nguyên tố hóa học", explanation: "Số khối A = Số proton + Số neutron = 15 + 16 = 31." },
+                    { q: "Lớp electron gần hạt nhân nhất là lớp nào?", o: ["Lớp K (n=1)", "Lớp L (n=2)", "Lớp M (n=3)", "Lớp N (n=4)"], a: 0, topic: "Lớp và phân lớp electron", explanation: "Các lớp electron được đánh số thứ tự từ gần hạt nhân ra xa: n=1 (lớp K), n=2 (lớp L), n=3 (lớp M)..." },
+                    { q: "Phân lớp nào sau đây có mức năng lượng cao nhất?", o: ["3d", "4s", "3p", "4p"], a: 3, topic: "Quy tắc viết cấu hình electron", explanation: "Theo trật tự phân bố electron vào các phân lớp: 1s 2s 2p 3s 3p 4s 3d 4p... Do đó 4p có mức năng lượng cao nhất trong các lựa chọn." },
+                    { q: "Cấu hình electron của nguyên tử Cl (Z=17) là:", o: ["1s²2s²2p⁶3s²3p⁴", "1s²2s²2p⁶3s²3p⁵", "1s²2s²2p⁶3s²3p⁶", "[Ar] 3s²3p⁵"], a: 1, topic: "Cấu hình electron", explanation: "Phân bố 17 electron: 1s²2s²2p⁶ (10e), còn lại 7e. Phân bố tiếp vào lớp 3: 3s²3p⁵. Cấu hình đầy đủ là 1s²2s²2p⁶3s²3p⁵." },
+                    { q: "Nguyên tử K (Z=19) có bao nhiêu electron ở lớp ngoài cùng?", o: ["1", "2", "7", "8"], a: 0, topic: "Cấu hình electron và tính chất", explanation: "Cấu hình e của K (Z=19): 1s²2s²2p⁶3s²3p⁶4s¹. Lớp ngoài cùng là lớp thứ 4, có 1 electron." },
+                    { q: "Nguyên tử có Z=20. Đây là nguyên tố:", o: ["Kim loại", "Phi kim", "Khí hiếm", "Á kim"], a: 0, topic: "Cấu hình electron và tính chất", explanation: "Cấu hình e của Ca (Z=20): 1s²2s²2p⁶3s²3p⁶4s². Có 2 electron ở lớp ngoài cùng, đây là đặc điểm của nguyên tố kim loại." },
+                    { q: "Orbital p có hình dạng gì?", o: ["Hình cầu", "Hình số tám nổi", "Hình hoa thị", "Hình vuông"], a: 1, topic: "Orbital nguyên tử", explanation: "Orbital p (AO p) có dạng hình số tám nổi, định hướng theo 3 trục x, y, z trong không gian." },
+                    { q: "Số orbital trong lớp n=3 là:", o: ["1", "4", "9", "16"], a: 2, topic: "Lớp và phân lớp electron", explanation: "Lớp n=3 có các phân lớp 3s (1 orbital), 3p (3 orbital), 3d (5 orbital). Tổng số orbital là 1 + 3 + 5 = 9. Hoặc dùng công thức n² = 3² = 9." },
+                    { q: "Theo quy tắc Hund, các electron sẽ được phân bố vào các orbital trong cùng một phân lớp sao cho:", o: ["Số electron ghép đôi là tối đa.", "Số electron độc thân là tối đa.", "Tất cả các orbital đều có electron.", "Điền đầy orbital đầu tiên rồi mới đến orbital tiếp theo."], a: 1, topic: "Quy tắc viết cấu hình electron", explanation: "Quy tắc Hund: Trong cùng một phân lớp, các electron sẽ phân bố vào các orbital sao cho số electron độc thân là tối đa." },
+                    { q: "Nguyên tử có cấu hình electron [Ne]3s²3p⁴ có số electron độc thân là:", o: ["0", "1", "2", "3"], a: 2, topic: "Cấu hình electron", explanation: "Phân lớp 3p có 3 orbital. 4 electron sẽ được phân bố như sau: 1 orbital bão hòa (2e) và 2 orbital bán bão hòa (1e mỗi orbital). Vậy có 2 electron độc thân." },
+                    { q: "Khối lượng nguyên tử được tính bằng đơn vị:", o: ["gram (g)", "kilogram (kg)", "đơn vị carbon (đvC)", "đơn vị khối lượng nguyên tử (amu)"], a: 3, topic: "Thành phần nguyên tử", explanation: "Đơn vị khối lượng nguyên tử (atomic mass unit), kí hiệu là amu, được sử dụng để biểu thị khối lượng của nguyên tử và các hạt dưới nguyên tử." },
+                    { q: "Nguyên tử Ne (Z=10) có bao nhiêu electron ở lớp ngoài cùng?", o: ["2", "6", "8", "10"], a: 2, topic: "Cấu hình electron và tính chất", explanation: "Cấu hình e của Ne (Z=10): 1s²2s²2p⁶. Lớp ngoài cùng là lớp thứ 2, có 2 + 6 = 8 electron. Đây là cấu hình bền của khí hiếm." },
+                ],
+                part2: [
+                    {
+                        q: "Xét mô hình nguyên tử hiện đại:",
+                        s: [
+                            { text: "Electron chuyển động trên các quỹ đạo tròn xác định.", a: false, topic: "Orbital nguyên tử", explanation: "Đây là quan điểm của mô hình Rutherford-Bohr. Mô hình hiện đại mô tả electron chuyển động không theo quỹ đạo xác định (đám mây electron)." },
+                            { text: "Orbital nguyên tử là khu vực không gian có xác suất tìm thấy electron cao (khoảng 90%).", a: true, topic: "Orbital nguyên tử", explanation: "Đây là định nghĩa chính xác của orbital nguyên tử (AO)." },
+                            { text: "Các orbital p trong cùng một phân lớp có năng lượng bằng nhau.", a: true, topic: "Lớp và phân lớp electron", explanation: "Các electron trên cùng một phân lớp có năng lượng bằng nhau." },
+                            { text: "Mọi nguyên tử đều có orbital s, p, d, f.", a: false, topic: "Lớp và phân lớp electron", explanation: "Sự xuất hiện của các phân lớp phụ thuộc vào số lớp electron. Ví dụ, H chỉ có orbital s." },
+                        ]
+                    },
+                    {
+                        q: "Cho đồng vị phóng xạ ¹⁴C. Các phát biểu sau:",
+                        s: [
+                            { text: "Nguyên tử ¹⁴C có 6 proton và 8 neutron.", a: true, topic: "Đồng vị", explanation: "Z=6 nên có 6p. N = A-Z = 14-6 = 8." },
+                            { text: "¹⁴C và ¹²C có cùng số electron.", a: true, topic: "Đồng vị", explanation: "Cả hai đều là đồng vị của Carbon (Z=6) nên đều có 6 electron." },
+                            { text: "¹⁴C được sử dụng để xác định tuổi của các cổ vật.", a: true, topic: "Đồng vị", explanation: "Phương pháp định tuổi bằng đồng vị carbon-14 là một ứng dụng quan trọng của đồng vị phóng xạ." },
+                            { text: "¹⁴C và ¹⁴N có cùng số khối nên là đồng vị của nhau.", a: false, topic: "Đồng vị", explanation: "Chúng có cùng số khối nhưng khác số proton (6 và 7) nên không phải là đồng vị." }
+                        ]
+                    },
+                    {
+                        q: "Xét nguyên tử Mg (Z=12):",
+                        s: [
+                            { text: "Cấu hình electron của Mg là [Ne]3s².", a: true, topic: "Cấu hình electron", explanation: "Cấu hình đầy đủ là 1s²2s²2p⁶3s², có thể viết gọn bằng cấu hình khí hiếm gần nhất là [Ne]3s²." },
+                            { text: "Mg có 2 electron ở lớp ngoài cùng.", a: true, topic: "Cấu hình electron và tính chất", explanation: "Lớp ngoài cùng là lớp 3, có 2 electron trên phân lớp 3s." },
+                            { text: "Mg là một nguyên tố phi kim.", a: false, topic: "Cấu hình electron và tính chất", explanation: "Có 2 electron lớp ngoài cùng, Mg là một kim loại điển hình (kim loại kiềm thổ)." },
+                            { text: "Nguyên tử Mg có 2 electron độc thân.", a: false, topic: "Cấu hình electron", explanation: "2 electron trên phân lớp 3s nằm trong cùng 1 orbital và đã ghép đôi, do đó không có electron độc thân." }
+                        ]
+                    },
+                    {
+                        q: "Về khối lượng và kích thước nguyên tử:",
+                        s: [
+                            { text: "Khối lượng của proton xấp xỉ 1 amu.", a: true, topic: "Thành phần nguyên tử", explanation: "Khối lượng proton là 1,673x10⁻²⁴g, xấp xỉ 1 amu." },
+                            { text: "Đường kính của hạt nhân lớn hơn đường kính nguyên tử.", a: false, topic: "Thành phần nguyên tử", explanation: "Ngược lại, đường kính nguyên tử lớn hơn rất nhiều (khoảng 10.000 lần)." },
+                            { text: "Khối lượng nguyên tử gần bằng khối lượng hạt nhân.", a: true, topic: "Thành phần nguyên tử", explanation: "Vì khối lượng electron rất nhỏ nên có thể bỏ qua." },
+                            { text: "1 amu tương đương 1,6605 x 10⁻²⁴ kg.", a: false, topic: "Thành phần nguyên tử", explanation: "1 amu = 1,6605 x 10⁻²⁷ kg hoặc 1,6605 x 10⁻²⁴ g." }
+                        ]
+                    }
+                ],
+                part3: [
+                    { q: "Nguyên tử X có tổng số hạt cơ bản là 52. Số hạt không mang điện bằng 1,06 lần số hạt proton. Số hiệu nguyên tử của X là bao nhiêu?", a: "17", topic: "Bài toán tổng số hạt", explanation: "Ta có hệ: (1) 2P + N = 52 và (2) N = 1.06P. Thay (2) vào (1): 2P + 1.06P = 52 => 3.06P = 52 => P ≈ 16.99. Vậy P=17." },
+                    { q: "Trong tự nhiên, Chlorine (Cl) có hai đồng vị là ³⁵Cl (75.77%) và ³⁷Cl (24.23%). Nguyên tử khối trung bình của Cl là? (Làm tròn đến 1 chữ số thập phân)", a: "35.5", topic: "Đồng vị", explanation: "Áp dụng công thức: A = (35 * 75.77 + 37 * 24.23) / 100 = (2651.95 + 896.51) / 100 = 3548.46 / 100 = 35.4846 ≈ 35.5." },
+                    { q: "Nguyên tử của nguyên tố X có tổng số electron ở các phân lớp p là 11. X thuộc chu kì mấy?", a: "3", topic: "Cấu hình electron", explanation: "Các phân lớp p đã điền là 2p⁶ và 3p⁵ (vì 6+5=11). Electron cuối cùng điền vào lớp 3 nên X thuộc chu kì 3." },
+                    { q: "Số electron tối đa trong lớp N (n=4) là bao nhiêu?", a: "32", topic: "Lớp và phân lớp electron", explanation: "Áp dụng công thức 2n²: 2 * 4² = 2 * 16 = 32." },
+                    { q: "Nguyên tử P (Z=15) có bao nhiêu electron độc thân ở trạng thái cơ bản?", a: "3", topic: "Cấu hình electron", explanation: "Cấu hình e của P: [Ne]3s²3p³. Phân lớp 3p có 3 orbital, 3 electron sẽ được phân bố vào 3 orbital này, mỗi orbital có 1 electron. Vậy có 3 electron độc thân." },
+                    { q: "Cho các cấu hình electron sau:<br>(1) 1s²2s¹<br>(2) 1s²2s²2p⁶<br>(3) 1s²2s²2p⁶3s²3p⁵<br>(4) 1s²2s²2p⁶3s²3p⁶4s¹<br>Có bao nhiêu cấu hình của nguyên tử nguyên tố kim loại?", a: "2", topic: "Cấu hình electron và tính chất", explanation: "(1) là Li (kim loại), (2) là Ne (khí hiếm), (3) là Cl (phi kim), (4) là K (kim loại). Vậy có 2 cấu hình của kim loại." }
+                ]
+            },
+            3: { // Đề 3
+                 part1: [
+                    { q: "Phát biểu nào sau đây là đúng?", o: ["Điện tích của electron là -1,602.10⁻¹⁹ C.", "Khối lượng của proton nhỏ hơn khối lượng electron.", "Neutron mang điện tích +1.", "Nguyên tử không thể bị chia nhỏ hơn nữa."], a: 0, topic: "Thành phần nguyên tử", explanation: "Điện tích của electron là -1,602.10⁻¹⁹ Coulomb. Các phát biểu còn lại sai: khối lượng proton lớn hơn electron, neutron không mang điện, nguyên tử có thể chia nhỏ thành p, n, e." },
+                    { q: "Trong một nguyên tử, số proton luôn bằng số:", o: ["Neutron", "Electron", "Số khối", "Tổng số neutron và electron"], a: 1, topic: "Thành phần nguyên tử", explanation: "Để nguyên tử trung hòa về điện, số hạt mang điện dương (proton) phải bằng số hạt mang điện âm (electron)." },
+                    { q: "Đồng vị ¹H, ²H, ³H của Hydrogen khác nhau về:", o: ["Số proton", "Số electron", "Số neutron", "Điện tích hạt nhân"], a: 2, topic: "Đồng vị", explanation: "Cả 3 đều có Z=1 (1 proton). Số neutron lần lượt là 0, 1, 2. Do đó chúng khác nhau về số neutron." },
+                    { q: "Kí hiệu ¹⁹₉F cho biết nguyên tử Fluorine có:", o: ["9 proton, 19 neutron", "9 proton, 10 neutron", "19 proton, 9 neutron", "9 proton, 10 electron, 10 neutron"], a: 1, topic: "Kí hiệu nguyên tử", explanation: "Từ kí hiệu ¹⁹₉F, ta có Z=9 và A=19. Do đó, số P = số E = Z = 9. Số N = A - Z = 19 - 9 = 10." },
+                    { q: "Lớp electron ngoài cùng của một nguyên tử được gọi là:", o: ["Lớp bão hòa", "Lớp hóa trị", "Lớp trong cùng", "Lớp K"], a: 1, topic: "Cấu hình electron và tính chất", explanation: "Các electron ở lớp ngoài cùng quyết định tính chất hóa học của nguyên tố, nên lớp này được gọi là lớp electron hóa trị." },
+                    { q: "Thứ tự sắp xếp các phân lớp theo chiều tăng của năng lượng là:", o: ["1s, 2s, 2p, 3s, 3p, 3d, 4s", "1s, 2s, 2p, 3s, 3p, 4s, 3d", "1s, 2s, 2p, 3s, 3d, 3p, 4s", "1s, 2s, 3s, 2p, 3p, 4s, 3d"], a: 1, topic: "Quy tắc viết cấu hình electron", explanation: "Theo nguyên lí vững bền và quy tắc Klechkovsky, mức năng lượng của 4s thấp hơn 3d, do đó electron điền vào 4s trước khi điền vào 3d." },
+                    { q: "Cấu hình electron của nguyên tử Ar (Z=18) là:", o: ["[Ne] 3s²3p⁶", "[Ne] 3s²3p⁵", "[Kr] 4s²", "1s²2s²2p⁶3s²3p⁶4s¹"], a: 0, topic: "Cấu hình electron", explanation: "Phân bố 18 electron: 1s²2s²2p⁶3s²3p⁶. Đây là cấu hình bão hòa của khí hiếm Argon, có thể viết gọn từ Neon là [Ne] 3s²3p⁶." },
+                    { q: "Nguyên tố có Z = 12 thuộc loại:", o: ["Kim loại", "Phi kim", "Khí hiếm", "Á kim"], a: 0, topic: "Cấu hình electron và tính chất", explanation: "Cấu hình e của Mg (Z=12): 1s²2s²2p⁶3s². Có 2 electron lớp ngoài cùng, đây là một kim loại." },
+                    { q: "Phân lớp f chứa tối đa bao nhiêu electron?", o: ["6", "10", "14", "18"], a: 2, topic: "Lớp và phân lớp electron", explanation: "Phân lớp f có 7 orbital. Mỗi orbital chứa tối đa 2 electron. Vậy phân lớp f chứa tối đa 7 * 2 = 14 electron." },
+                    { q: "Nguyên tử X có cấu hình electron [He]2s²2p³. Số proton của X là:", o: ["5", "7", "8", "10"], a: 1, topic: "Cấu hình electron", explanation: "[He] tương ứng với 2 electron. Tổng số electron của X là 2 + 2 + 3 = 7. Số proton = số electron = 7." },
+                    { q: "Số electron tối đa trong lớp n=2 (lớp L) là:", o: ["2", "4", "8", "10"], a: 2, topic: "Lớp và phân lớp electron", explanation: "Áp dụng công thức 2n²: 2 * 2² = 2 * 4 = 8 electron." },
+                    { q: "Nguyên tử nào sau đây có 3 electron độc thân?", o: ["N (Z=7)", "O (Z=8)", "F (Z=9)", "Ne (Z=10)"], a: 0, topic: "Cấu hình electron", explanation: "Cấu hình e của N: [He]2s²2p³. Phân lớp 2p có 3e phân bố vào 3 orbital nên có 3e độc thân. O có 2e độc thân, F có 1e độc thân, Ne không có e độc thân." },
+                    { q: "Nguyên tử khối trung bình được tính dựa trên:", o: ["Nguyên tử khối của đồng vị phổ biến nhất.", "Tổng nguyên tử khối của các đồng vị.", "Trung bình cộng nguyên tử khối các đồng vị.", "Nguyên tử khối và phần trăm số nguyên tử của các đồng vị."], a: 3, topic: "Đồng vị", explanation: "Nguyên tử khối trung bình là trung bình cộng có trọng số, tính bằng tổng của (nguyên tử khối mỗi đồng vị nhân với phần trăm số nguyên tử tương ứng) rồi chia cho 100." },
+                    { q: "Nguyên tố X có 3 lớp electron, lớp ngoài cùng có 4 electron. Cấu hình electron của X là:", o: ["1s²2s²2p⁶3s²3p⁴", "1s²2s²2p⁶3s²3p²", "1s²2s²2p⁶3s⁴", "1s²2s²2p⁶3d⁴"], a: 1, topic: "Cấu hình electron", explanation: "Có 3 lớp e, lớp ngoài cùng là lớp 3. Lớp 3 có 4e, sẽ được phân bố vào 3s²3p². Cấu hình đầy đủ là 1s²2s²2p⁶3s²3p²." },
+                    { q: "Số orbital trong phân lớp p là:", o: ["1", "3", "5", "7"], a: 1, topic: "Lớp và phân lớp electron", explanation: "Phân lớp p gồm 3 orbital, kí hiệu là px, py, pz, định hướng vuông góc với nhau trong không gian." },
+                    { q: "Nguyên tử kim loại thường có bao nhiêu electron ở lớp ngoài cùng?", o: ["1, 2, 3", "4, 5, 6", "5, 6, 7", "8"], a: 0, topic: "Cấu hình electron và tính chất", explanation: "Các nguyên tố kim loại điển hình thường có 1, 2 hoặc 3 electron ở lớp ngoài cùng và có xu hướng nhường các electron này." },
+                    { q: "Hạt nào quyết định điện tích hạt nhân của nguyên tử?", o: ["Electron", "Proton", "Neutron", "Cả proton và neutron"], a: 1, topic: "Thành phần nguyên tử", explanation: "Điện tích hạt nhân được quyết định bởi tổng điện tích của các hạt proton. Mỗi proton có điện tích +1." },
+                    { q: "Cấu hình electron nào sau đây của nguyên tố khí hiếm?", o: ["[Ne] 3s¹", "[He] 2s²2p⁵", "[Ne] 3s²3p⁶", "[Ar] 4s²"], a: 2, topic: "Cấu hình electron và tính chất", explanation: "[Ne] 3s²3p⁶ là cấu hình của Argon (Z=18), một khí hiếm có lớp electron ngoài cùng bão hòa." },
+                ],
+                part2: [
+                    {
+                        q: "Xét nguyên tử ³⁹₁₉K. Các phát biểu sau:",
+                        s: [
+                            { text: "Nguyên tử có 19 proton, 20 neutron.", a: true, topic: "Thành phần nguyên tử", explanation: "Z=19 nên có 19p. N = A-Z = 39-19=20." },
+                            { text: "Cấu hình electron của K là [Ar]4s¹.", a: true, topic: "Cấu hình electron", explanation: "Cấu hình đầy đủ: 1s²2s²2p⁶3s²3p⁶4s¹, viết gọn là [Ar]4s¹." },
+                            { text: "K là một nguyên tố phi kim.", a: false, topic: "Cấu hình electron và tính chất", explanation: "Có 1 electron lớp ngoài cùng, K là một kim loại kiềm điển hình." },
+                            { text: "Nguyên tử K có 4 lớp electron.", a: true, topic: "Cấu hình electron", explanation: "Electron cuối cùng được điền vào lớp thứ 4 (4s¹), do đó K có 4 lớp electron." },
+                        ]
+                    },
+                    {
+                        q: "Cho các cấu hình electron ở trạng thái cơ bản:",
+                        s: [
+                            { text: "1s²2s²2p⁶3s³ là một cấu hình sai.", a: true, topic: "Quy tắc viết cấu hình electron", explanation: "Phân lớp s chỉ chứa tối đa 2 electron, không thể có 3s³." },
+                            { text: "1s²2s²2p³ là cấu hình của nguyên tố N (Z=7).", a: true, topic: "Cấu hình electron", explanation: "Tổng số e là 2+2+3=7. Đây là cấu hình đúng của Nitrogen." },
+                            { text: "Cấu hình 1s²2s²2p⁶3s²3p⁶ biểu diễn một nguyên tử rất hoạt động hóa học.", a: false, topic: "Cấu hình electron và tính chất", explanation: "Đây là cấu hình bão hòa của khí hiếm Ar (Z=18), rất bền và trơ về mặt hóa học." },
+                            { text: "Nguyên tử có cấu hình 1s²2s²2p⁴ có 2 electron độc thân.", a: true, topic: "Cấu hình electron", explanation: "Phân lớp 2p có 4e. Theo quy tắc Hund, sẽ có 1 orbital ghép đôi và 2 orbital độc thân." }
+                        ]
+                    },
+                     {
+                        q: "Về các hạt cấu tạo nên nguyên tử:",
+                        s: [
+                            { text: "Proton và electron có khối lượng xấp xỉ nhau.", a: false, topic: "Thành phần nguyên tử", explanation: "Khối lượng proton lớn hơn khối lượng electron khoảng 1840 lần." },
+                            { text: "Khối lượng nguyên tử chủ yếu do khối lượng electron quyết định.", a: false, topic: "Thành phần nguyên tử", explanation: "Khối lượng nguyên tử chủ yếu do khối lượng hạt nhân (proton và neutron) quyết định." },
+                            { text: "Thí nghiệm của J. J. Thomson đã khám phá ra electron.", a: true, topic: "Lịch sử khám phá nguyên tử", explanation: "Năm 1897, J. J. Thomson qua thí nghiệm với ống tia âm cực đã chứng minh sự tồn tại của electron." },
+                            { text: "Hạt nhân nguyên tử luôn có số proton bằng số neutron.", a: false, topic: "Thành phần nguyên tử", explanation: "Điều này chỉ đúng với một số ít nguyên tử nhẹ. Với các nguyên tử nặng hơn, số N thường lớn hơn số P." },
+                        ]
+                    },
+                    {
+                        q: "Đối với lớp electron và phân lớp electron:",
+                        s: [
+                            { text: "Lớp n có n phân lớp (với n ≤ 4).", a: true, topic: "Lớp và phân lớp electron", explanation: "Lớp 1 có 1ps (s), lớp 2 có 2ps (s,p), lớp 3 có 3ps (s,p,d), lớp 4 có 4ps (s,p,d,f)." },
+                            { text: "Tất cả các electron trên cùng một phân lớp có năng lượng bằng nhau.", a: true, topic: "Lớp và phân lớp electron", explanation: "Đây là một đặc điểm quan trọng của các phân lớp electron." },
+                            { text: "Phân lớp 3d có mức năng lượng thấp hơn phân lớp 4s.", a: false, topic: "Quy tắc viết cấu hình electron", explanation: "Theo trật tự năng lượng, phân lớp 4s có năng lượng thấp hơn 3d, nên được điền electron trước." },
+                            { text: "Phân lớp bão hòa là phân lớp chứa số electron tối đa.", a: true, topic: "Lớp và phân lớp electron", explanation: "Ví dụ phân lớp p bão hòa khi có 6 electron." },
+                        ]
+                    }
+                ],
+                part3: [
+                    { q: "Nguyên tử của nguyên tố X có tổng số electron trong các phân lớp s là 7. Số hiệu nguyên tử của X là bao nhiêu?", a: "19", topic: "Cấu hình electron", explanation: "Các phân lớp s đã điền là 1s², 2s², 3s², 4s¹ (tổng 2+2+2+1=7e). Cấu hình đầy đủ là 1s²2s²2p⁶3s²3p⁶4s¹. Tổng số e là 19, vậy Z=19." },
+                    { q: "Trong tự nhiên, Bromine có 2 đồng vị là ⁷⁹Br và ⁸¹Br. Biết nguyên tử khối trung bình của Br là 79,91. Phần trăm số nguyên tử của đồng vị ⁸¹Br là bao nhiêu? (Làm tròn đến 1 chữ số thập phân)", a: "45.5", topic: "Đồng vị", explanation: "Gọi % của ⁸¹Br là x, thì % của ⁷⁹Br là 100-x. Ta có: (81x + 79(100-x))/100 = 79.91 => 81x + 7900 - 79x = 7991 => 2x = 91 => x = 45.5%." },
+                    { q: "Nguyên tử của một nguyên tố X có tổng số hạt cơ bản là 28, trong đó số hạt không mang điện chiếm khoảng 35,7%. Số proton của X là bao nhiêu?", a: "9", topic: "Bài toán tổng số hạt", explanation: "Ta có 2P + N = 28. Số hạt không mang điện (N) chiếm 35.7% nên N = 28 * 0.357 ≈ 10. Thay N=10 vào pt: 2P + 10 = 28 => 2P = 18 => P = 9." },
+                    { q: "Một nguyên tử có Z=14. Số electron độc thân của nguyên tử này ở trạng thái cơ bản là bao nhiêu?", a: "2", topic: "Cấu hình electron", explanation: "Cấu hình của Si (Z=14): [Ne]3s²3p². Phân lớp 3p có 3 orbital, 2 electron sẽ được phân bố vào 2 orbital khác nhau. Vậy có 2 electron độc thân." },
+                    { q: "Số phân lớp electron có trong lớp M (n=3) là bao nhiêu?", a: "3", topic: "Lớp và phân lớp electron", explanation: "Lớp n=3 có 3 phân lớp, đó là các phân lớp 3s, 3p, và 3d." },
+                    { q: "Cho các nguyên tố sau: Na (Z=11), Mg (Z=12), Al (Z=13), Si (Z=14), P (Z=15), S (Z=16). Có bao nhiêu nguyên tố là phi kim?", a: "3", topic: "Cấu hình electron và tính chất", explanation: "Các nguyên tố có 4e lớp ngoài cùng trở lên có thể là phi kim. Si(4e), P(5e), S(6e) là các phi kim. Vậy có 3 nguyên tố." },
+                ]
+            }
+        };
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxcU_fDoq8PZ6LNp03GD6yzJ4-jygEUIqnjIDkTvCAZ3lKAQ1gA_yUX0IviNDHCqGoywg/exec';
+
+        // --- TRẠNG THÁI ỨNG DỤNG ---
+        let currentQuizSet;
+        let userAnswers = {};
+        let timerInterval;
+        let timeLeft = 3000; // 50 phút * 60 giây
+        let studentName = '';
+        let studentClass = '';
+        
+        // --- HÀM KHỞI TẠO VÀ LƯU TRỮ ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedState = localStorage.getItem('chemQuizState');
+            if (savedState) {
+                document.getElementById('resume-button').classList.remove('hidden');
+            }
+        });
+
+        function saveState() {
+            const state = {
+                currentQuizSet,
+                userAnswers,
+                timeLeft,
+                studentName: document.getElementById('studentName').value,
+                studentClass: document.getElementById('studentClass').value
+            };
+            localStorage.setItem('chemQuizState', JSON.stringify(state));
+        }
+
+        function loadState() {
+            const savedState = localStorage.getItem('chemQuizState');
+            if (savedState) {
+                return JSON.parse(savedState);
+            }
+            return null;
+        }
+
+        function clearState() {
+            localStorage.removeItem('chemQuizState');
+            document.getElementById('resume-button').classList.add('hidden');
+        }
+
+        function resumeQuiz() {
+            const state = loadState();
+            if(state) {
+                studentName = state.studentName;
+                studentClass = state.studentClass;
+                document.getElementById('studentName').value = studentName;
+                document.getElementById('studentClass').value = studentClass;
+
+                if (!studentName || !studentClass) {
+                    alert('Vui lòng nhập đầy đủ họ tên và lớp để tiếp tục.');
+                    return;
+                }
+
+                currentQuizSet = state.currentQuizSet;
+                timeLeft = state.timeLeft;
+                userAnswers = state.userAnswers;
+                
+                document.getElementById('start-screen').classList.add('hidden');
+                document.getElementById('quiz-screen').classList.remove('hidden');
+                document.getElementById('quiz-set-number').innerText = currentQuizSet;
+
+                renderQuiz(currentQuizSet);
+                // Cập nhật lại thanh tiến độ và các câu trả lời đã chọn
+                const quiz = quizData[currentQuizSet];
+                let questionCounter = 0;
+                quiz.part1.forEach((q, i) => {
+                    questionCounter++;
+                    if (userAnswers[`part1-${i}`] !== undefined) updateProgressBar(questionCounter);
+                });
+                quiz.part2.forEach((q, i) => {
+                    questionCounter++;
+                    let allSubAnswered = q.s.every((sub, subIndex) => userAnswers[`part2-${i}-${subIndex}`] !== undefined);
+                    if (allSubAnswered) updateProgressBar(questionCounter);
+                });
+                quiz.part3.forEach((q, i) => {
+                    questionCounter++;
+                    if (userAnswers[`part3-${i}`] !== undefined && userAnswers[`part3-${i}`] !== '') updateProgressBar(questionCounter);
+                });
+                
+                Object.keys(userAnswers).forEach(key => {
+                    const [part, qIndex, sIndex] = key.split('-');
+                    const answer = userAnswers[key];
+                    if (part === 'part1') {
+                        const options = document.querySelectorAll(`input[name="q-part1-${qIndex}"]`);
+                        if (options[answer]) {
+                             options[answer].parentElement.classList.add('selected');
+                             options[answer].checked = true;
+                        }
+                    } else if (part === 'part2') {
+                        const trueBtn = document.getElementById(`q-${qIndex}-${sIndex}-true`);
+                        const falseBtn = document.getElementById(`q-${qIndex}-${sIndex}-false`);
+                        if(answer === 'true') {
+                            trueBtn.classList.add('selected-true');
+                        } else if(answer === 'false') {
+                            falseBtn.classList.add('selected-false');
+                        }
+                    } else if (part === 'part3') {
+                        const input = document.getElementById(`q-${qIndex}-input`);
+                        if(input) input.value = answer;
+                    }
+                });
+
+
+                startTimer();
+            }
+        }
+
+
+        // --- CHỨC NĂNG QUIZ ---
+        function startQuiz(setNumber) {
+            studentName = document.getElementById('studentName').value;
+            studentClass = document.getElementById('studentClass').value;
+
+            if (!studentName || !studentClass) {
+                alert('Vui lòng nhập đầy đủ họ tên và lớp để bắt đầu!');
+                return;
+            }
+
+            currentQuizSet = setNumber;
+            userAnswers = {};
+            timeLeft = 3000;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('review-screen').classList.add('hidden');
+            document.getElementById('quiz-set-number').innerText = setNumber;
+
+            renderQuiz(setNumber);
+            startTimer();
+            saveState();
+        }
+
+        function renderQuiz(setNumber) {
+            const quiz = quizData[setNumber];
+            const quizContent = document.getElementById('quiz-content');
+            const progressBarContainer = document.getElementById('progress-bar-container');
+            let html = '';
+            let questionCounter = 0;
+            const totalQuestions = quiz.part1.length + quiz.part2.length + quiz.part3.length;
+            
+            // Render thanh tiến độ
+            let progressBarHTML = '<div class="progress-bar">';
+            for (let i = 1; i <= totalQuestions; i++) {
+                progressBarHTML += `<div id="progress-item-${i}" class="progress-item" onclick="scrollToQuestion(${i})">${i}</div>`;
+            }
+            progressBarHTML += '</div>';
+            progressBarContainer.innerHTML = progressBarHTML;
+
+            // Render câu hỏi
+            // Phần 1
+            html += '<h2 class="text-xl font-bold mb-4 text-indigo-600">Phần I. Trắc nghiệm 4 đáp án</h2>';
+            quiz.part1.forEach((q, i) => {
+                questionCounter++;
+                html += `
+                    <div class="question-card" id="card-q-${questionCounter}">
+                        <p class="font-semibold mb-4">Câu ${questionCounter}. ${q.q}</p>
+                        <div class="space-y-2">
+                            ${q.o.map((opt, optIndex) => `
+                                <label class="option" onclick="selectOption(this, 'part1', ${i}, ${optIndex}, ${questionCounter})">
+                                    <input type="radio" name="q-part1-${i}" class="hidden">
+                                    <span>${String.fromCharCode(65 + optIndex)}.</span> ${opt}
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>`;
+            });
+
+            // Phần 2
+            html += '<h2 class="text-xl font-bold mt-8 mb-4 text-indigo-600">Phần II. Trắc nghiệm đúng sai</h2>';
+            quiz.part2.forEach((q, i) => {
+                questionCounter++;
+                html += `
+                    <div class="question-card" id="card-q-${questionCounter}">
+                        <p class="font-semibold mb-4">Câu ${questionCounter}. ${q.q}</p>
+                        <div class="space-y-4">
+                            ${q.s.map((sub, subIndex) => `
+                                <div class="flex items-center justify-between p-2 rounded-lg bg-white border">
+                                    <p>${String.fromCharCode(97 + subIndex)}) ${sub.text}</p>
+                                    <div class="flex gap-2">
+                                        <button id="q-${i}-${subIndex}-true" onclick="selectTrueFalse('part2', ${i}, ${subIndex}, true, ${questionCounter})" class="true-false-option">Đúng</button>
+                                        <button id="q-${i}-${subIndex}-false" onclick="selectTrueFalse('part2', ${i}, ${subIndex}, false, ${questionCounter})" class="true-false-option">Sai</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>`;
+            });
+            
+            // Phần 3
+            html += '<h2 class="text-xl font-bold mt-8 mb-4 text-indigo-600">Phần III. Trả lời ngắn</h2>';
+            quiz.part3.forEach((q, i) => {
+                questionCounter++;
+                html += `
+                    <div class="question-card" id="card-q-${questionCounter}">
+                        <p class="font-semibold mb-4">Câu ${questionCounter}. ${q.q}</p>
+                        <div class="flex items-center gap-2">
+                             <label class="font-medium">Đáp án:</label>
+                             <input type="text" id="q-${i}-input" oninput="handleShortAnswer('part3', ${i}, this.value, ${questionCounter})" maxlength="4" class="short-answer-input focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>`;
+            });
+
+            quizContent.innerHTML = html;
+        }
+        
+        function selectOption(label, part, qIndex, optIndex, questionCounter) {
+            document.querySelectorAll(`input[name="q-${part}-${qIndex}"]`).forEach(radio => radio.parentElement.classList.remove('selected'));
+            label.classList.add('selected');
+            label.querySelector('input').checked = true;
+            userAnswers[`${part}-${qIndex}`] = optIndex;
+            updateProgressBar(questionCounter);
+            saveState();
+        }
+
+        function selectTrueFalse(part, qIndex, sIndex, value, questionCounter) {
+             const trueBtn = document.getElementById(`q-${qIndex}-${sIndex}-true`);
+             const falseBtn = document.getElementById(`q-${qIndex}-${sIndex}-false`);
+             trueBtn.classList.remove('selected-true');
+             falseBtn.classList.remove('selected-false');
+             if (value) {
+                 trueBtn.classList.add('selected-true');
+             } else {
+                 falseBtn.classList.add('selected-false');
+             }
+             userAnswers[`${part}-${qIndex}-${sIndex}`] = value ? 'true' : 'false';
+             
+             // Kiểm tra xem tất cả các câu hỏi con đã được trả lời chưa
+             const questionData = quizData[currentQuizSet][part][qIndex];
+             let allSubAnswered = questionData.s.every((sub, subIdx) => userAnswers[`${part}-${qIndex}-${subIdx}`] !== undefined);
+             if (allSubAnswered) {
+                updateProgressBar(questionCounter);
+             }
+             saveState();
+        }
+
+        function handleShortAnswer(part, qIndex, value, questionCounter) {
+            userAnswers[`${part}-${qIndex}`] = value.trim().replace(",", ".");
+            const progressItem = document.getElementById(`progress-item-${questionCounter}`);
+            if(value.trim() !== '') {
+                progressItem.classList.add('answered');
+            } else {
+                progressItem.classList.remove('answered');
+            }
+            saveState();
+        }
+        
+        // --- HÀM HỖ TRỢ THANH TIẾN ĐỘ ---
+        function updateProgressBar(questionCounter) {
+            const progressItem = document.getElementById(`progress-item-${questionCounter}`);
+            if (progressItem) {
+                progressItem.classList.add('answered');
+            }
+        }
+
+        function scrollToQuestion(questionCounter) {
+            const questionCard = document.getElementById(`card-q-${questionCounter}`);
+            if (questionCard) {
+                // a small offset to account for the sticky progress bar
+                const yOffset = -120; 
+                const y = questionCard.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({top: y, behavior: 'smooth'});
+            }
+        }
+
+        // --- HÀM HẸN GIỜ VÀ NỘP BÀI ---
+        function startTimer() {
+            clearInterval(timerInterval);
+            const timerEl = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerEl.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Hết giờ làm bài! Bài của bạn sẽ được nộp tự động.");
+                    calculateAndShowResults(true);
+                }
+                if (timeLeft % 5 === 0) { // Lưu mỗi 5 giây
+                   saveState();
+                }
+            }, 1000);
+        }
+        
+        function submitQuiz() {
+            const quiz = quizData[currentQuizSet];
+            let unanswered = [];
+            let questionCounter = 0;
+
+            quiz.part1.forEach((q, i) => {
+                questionCounter++;
+                if (userAnswers[`part1-${i}`] === undefined) unanswered.push(questionCounter);
+            });
+            quiz.part2.forEach((q, i) => {
+                questionCounter++;
+                let answeredAllSubs = q.s.every((sub, subIndex) => userAnswers[`part2-${i}-${subIndex}`] !== undefined);
+                if (!answeredAllSubs) unanswered.push(questionCounter);
+            });
+             quiz.part3.forEach((q, i) => {
+                questionCounter++;
+                if (userAnswers[`part3-${i}`] === undefined || userAnswers[`part3-${i}`] === '') unanswered.push(questionCounter);
+            });
+
+            if (unanswered.length > 0) {
+                document.getElementById('unanswered-questions').innerText = unanswered.join(', ');
+                document.getElementById('warning-modal').classList.remove('hidden');
+            } else {
+                confirmSubmission();
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('warning-modal').classList.add('hidden');
+        }
+
+        function confirmSubmission() {
+             closeModal();
+             clearInterval(timerInterval);
+             calculateAndShowResults(false);
+        }
+
+        // --- KẾT QUẢ VÀ PHẢN HỒI ---
+        function calculateAndShowResults(isAutoSubmit) {
+            const quiz = quizData[currentQuizSet];
+            let totalQuestions = quiz.part1.length + quiz.part2.length + quiz.part3.length;
+            let correctAnswersCount = 0;
+            const topicScores = {};
+
+            quiz.part1.forEach((q, i) => {
+                if (userAnswers[`part1-${i}`] === q.a) correctAnswersCount++;
+                updateTopicScore(topicScores, q.topic, userAnswers[`part1-${i}`] === q.a);
+            });
+             quiz.part2.forEach((q, i) => {
+                let subCorrectCount = 0;
+                q.s.forEach((sub, subIndex) => {
+                   if (String(sub.a) === userAnswers[`part2-${i}-${subIndex}`]) subCorrectCount++;
+                   updateTopicScore(topicScores, sub.topic, String(sub.a) === userAnswers[`part2-${i}-${subIndex}`]);
+                });
+                correctAnswersCount += subCorrectCount / q.s.length;
+            });
+            quiz.part3.forEach((q, i) => {
+                const userAnswer = (userAnswers[`part3-${i}`] || '').replace(',', '.');
+                if (userAnswer === q.a) correctAnswersCount++;
+                updateTopicScore(topicScores, q.topic, userAnswer === q.a);
+            });
+
+            const finalScore = (correctAnswersCount / totalQuestions * 10).toFixed(2);
+            document.getElementById('score').innerText = `Điểm số của bạn: ${finalScore} / 10`;
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            const { strengthsText, weaknessesText, learningPathText } = generateFeedback(finalScore, topicScores);
+            sendToGoogleSheets(finalScore, correctAnswersCount, totalQuestions, strengthsText, weaknessesText, learningPathText);
+            clearState();
+        }
+        
+        function updateTopicScore(topicScores, topic, isCorrect) {
+            if (!topicScores[topic]) {
+                topicScores[topic] = { correct: 0, total: 0 };
+            }
+            topicScores[topic].total++;
+            if (isCorrect) {
+                topicScores[topic].correct++;
+            }
+        }
+
+        function generateFeedback(score, topicScores) {
+            let strengths = [];
+            let weaknesses = [];
+            
+            Object.keys(topicScores).forEach(topic => {
+                const accuracy = topicScores[topic].correct / topicScores[topic].total;
+                if (accuracy >= 0.75) {
+                    strengths.push(topic);
+                } else {
+                    weaknesses.push(topic);
+                }
+            });
+
+            const strengthsText = strengths.length > 0 ? `Bạn đã nắm vững các kiến thức về: ${strengths.join(', ')}.` : 'Cần cố gắng hơn ở tất cả các mảng kiến thức.';
+            const weaknessesText = weaknesses.length > 0 ? `Bạn cần ôn tập và luyện tập thêm về: ${weaknesses.join(', ')}.` : 'Làm tốt lắm! Bạn đã nắm vững kiến thức của chương.';
+            const { learningPathHTML, learningPathText } = generateLearningPath(weaknesses);
+
+            let feedbackHTML = `
+                <table class="w-full text-left">
+                    <tr class="bg-slate-50"><td class="font-semibold p-2 w-1/4">Lớp:</td><td class="p-2">${studentClass}</td></tr>
+                    <tr><td class="font-semibold p-2">Họ và tên:</td><td class="p-2">${studentName}</td></tr>
+                    <tr class="bg-slate-50"><td class="font-semibold p-2">Đề số:</td><td class="p-2">${currentQuizSet}</td></tr>
+                    <tr>
+                        <td class="font-semibold p-2 align-top">Nhận xét:</td>
+                        <td class="p-2">
+                            <p><strong>Ưu điểm:</strong> ${strengthsText}</p>
+                            <p class="mt-2"><strong>Nhược điểm:</strong> ${weaknessesText}</p>
+                        </td>
+                    </tr>
+                    <tr class="bg-slate-50">
+                        <td class="font-semibold p-2 align-top">Lộ trình học tập:</td>
+                        <td class="p-2">
+                           ${learningPathHTML}
+                        </td>
+                    </tr>
+                </table>
+            `;
+            document.getElementById('feedback-table').innerHTML = feedbackHTML;
+            return { strengthsText, weaknessesText, learningPathText };
+        }
+
+        function generateLearningPath(weaknesses) {
+            if (weaknesses.length === 0) { 
+                return { 
+                    learningPathHTML: "<p>Hãy tiếp tục phát huy và chuẩn bị cho chương tiếp theo!</p>",
+                    learningPathText: "Hãy tiếp tục phát huy và chuẩn bị cho chương tiếp theo!"
+                };
+            }
+            
+            let pathHTML = "<p>Dưới đây là gợi ý lộ trình ôn tập (thời gian có thể thay đổi tùy năng lực):</p><ul class='list-disc pl-5 mt-2 space-y-2'>";
+            let pathTextParts = [];
+
+            const exercises = {
+                "Thành phần nguyên tử": "Xem lại bài 2. Luyện tập các bài toán xác định p, n, e từ kí hiệu nguyên tử. (1-2 ngày)",
+                "Lịch sử khám phá nguyên tử": "Đọc lại các thí nghiệm của Thomson, Rutherford để hiểu rõ bản chất. (1 ngày)",
+                "Nguyên tố hóa học": "Ôn lại khái niệm số hiệu nguyên tử, số khối. Làm bài tập 1, 3 trang 25 SGK. (1 ngày)",
+                "Đồng vị": "Nắm vững khái niệm đồng vị và cách tính nguyên tử khối trung bình. Luyện tập bài tập 4 trang 25 SGK. (2-3 ngày)",
+                "Kí hiệu nguyên tử": "Luyện viết kí hiệu nguyên tử khi biết Z và A. (1 ngày)",
+                "Lớp và phân lớp electron": "Học thuộc số electron tối đa trong mỗi lớp, phân lớp. (1-2 ngày)",
+                "Cấu hình electron": "Luyện tập viết cấu hình electron của 20 nguyên tố đầu tiên. (2-3 ngày)",
+                "Quy tắc viết cấu hình electron": "Ghi nhớ và vận dụng thành thạo nguyên lí vững bền, nguyên lí Pauli và quy tắc Hund. (2 ngày)",
+                "Orbital nguyên tử": "Phân biệt các loại orbital s, p và hình dạng của chúng. (1 ngày)",
+                "Cấu hình electron và tính chất": "Dựa vào electron lớp ngoài cùng để dự đoán tính kim loại, phi kim, khí hiếm. (2 ngày)",
+                "Bài toán tổng số hạt": "Luyện các dạng bài toán tìm p, n, e khi biết tổng số hạt và các dữ kiện liên quan. (3-4 ngày)",
+            };
+
+            weaknesses.forEach(topic => {
+                const exerciseText = exercises[topic] || 'Ôn tập lại lý thuyết và làm thêm bài tập liên quan.';
+                pathHTML += `<li><strong>${topic}:</strong> ${exerciseText}</li>`;
+                pathTextParts.push(`${topic}: ${exerciseText}`);
+            });
+            pathHTML += "</ul>";
+            
+            return { 
+                learningPathHTML: pathHTML, 
+                learningPathText: pathTextParts.join('; ')
+            };
+        }
+
+        function reviewAnswers() {
+            const quiz = quizData[currentQuizSet];
+            const reviewContent = document.getElementById('review-content');
+            let html = '';
+            let questionCounter = 0;
+
+            // Phần 1
+            html += '<h2 class="text-xl font-bold mb-4 text-indigo-600">Phần I. Trắc nghiệm 4 đáp án</h2>';
+            quiz.part1.forEach((q, i) => {
+                questionCounter++;
+                html += `
+                    <div class="question-card">
+                        <p class="font-semibold mb-4">Câu ${questionCounter}. ${q.q}</p>
+                        <div class="space-y-2">
+                            ${q.o.map((opt, optIndex) => {
+                                let classes = 'option';
+                                if (optIndex === q.a) {
+                                    classes += ' correct';
+                                } else if (userAnswers[`part1-${i}`] === optIndex) {
+                                    classes += ' incorrect';
+                                }
+                                return `<label class="${classes}">
+                                    <span>${String.fromCharCode(65 + optIndex)}.</span> ${opt}
+                                </label>`;
+                            }).join('')}
+                        </div>
+                        <div class="explanation"><strong>Giải thích chi tiết:</strong> ${q.explanation}</div>
+                    </div>`;
+            });
+
+             // Phần 2
+            html += '<h2 class="text-xl font-bold mt-8 mb-4 text-indigo-600">Phần II. Trắc nghiệm đúng sai</h2>';
+            quiz.part2.forEach((q, i) => {
+                questionCounter++;
+                html += `
+                    <div class="question-card">
+                        <p class="font-semibold mb-4">Câu ${questionCounter}. ${q.q}</p>
+                        <div class="space-y-4">
+                            ${q.s.map((sub, subIndex) => {
+                                const userAnswer = userAnswers[`part2-${i}-${subIndex}`];
+                                let userChoiceText = userAnswer === 'true' ? 'Đúng' : (userAnswer === 'false' ? 'Sai' : 'Chưa trả lời');
+                                let resultClass = '';
+                                if (userAnswer !== undefined) {
+                                    resultClass = (String(sub.a) === userAnswer) ? 'text-green-600' : 'text-red-600 line-through';
+                                }
+                                return `
+                                <div class="p-2 rounded-lg bg-white border">
+                                    <p>${String.fromCharCode(97 + subIndex)}) ${sub.text}</p>
+                                    <p class="mt-2 text-sm">Đáp án đúng: <strong class="text-blue-600">${sub.a ? 'Đúng' : 'Sai'}</strong> | Bạn chọn: <strong class="${resultClass}">${userChoiceText}</strong></p>
+                                    <div class="explanation"><strong>Giải thích:</strong> ${sub.explanation}</div>
+                                </div>
+                            `}).join('')}
+                        </div>
+                    </div>`;
+            });
+            
+            // Phần 3
+            html += '<h2 class="text-xl font-bold mt-8 mb-4 text-indigo-600">Phần III. Trả lời ngắn</h2>';
+            quiz.part3.forEach((q, i) => {
+                questionCounter++;
+                const userAnswer = userAnswers[`part3-${i}`] || '[Bỏ trống]';
+                const isCorrect = userAnswer.replace(',', '.') === q.a;
+                html += `
+                    <div class="question-card">
+                        <p class="font-semibold mb-4">Câu ${questionCounter}. ${q.q}</p>
+                        <p>Đáp án đúng: <strong class="text-blue-700 text-lg">${q.a}</strong></p>
+                        <p>Câu trả lời của bạn: <strong class="${isCorrect ? 'text-green-700' : 'text-red-700'} text-lg">${userAnswer}</strong></p>
+                        <div class="explanation"><strong>Giải thích chi tiết:</strong> ${q.explanation}</div>
+                    </div>`;
+            });
+
+            reviewContent.innerHTML = html;
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('review-screen').classList.remove('hidden');
+        }
+
+        function backToResult() {
+            document.getElementById('review-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+        }
+        
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('review-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            clearState();
+        }
+
+        async function sendToGoogleSheets(score, correctCount, totalCount, strengths, weaknesses, learningPath) {
+            if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE' || GOOGLE_SCRIPT_URL === '') {
+                console.warn('URL của Google Apps Script chưa được thiết lập. Bỏ qua việc gửi dữ liệu.');
+                return;
+            }
+            console.log('Đang chuẩn bị gửi dữ liệu đến Google Sheets...');
+
+            const formData = new FormData();
+            formData.append('Timestamp', new Date().toLocaleString('vi-VN'));
+            formData.append('Class', studentClass);
+            formData.append('FullName', studentName);
+            formData.append('ExamSet', currentQuizSet);
+            formData.append('Score', score);
+            formData.append('CorrectRatio', `${correctCount.toFixed(2)}/${totalCount}`);
+            formData.append('Strengths', strengths);
+            formData.append('Weaknesses', weaknesses);
+            formData.append('LearningPath', learningPath);
+            
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                // Google Apps Script thường trả về một redirect, fetch sẽ báo lỗi CORS
+                // ngay cả khi dữ liệu đã được ghi thành công. Chúng ta sẽ bỏ qua lỗi này
+                // và giả định là thành công nếu không có lỗi mạng nghiêm trọng.
+                console.log('Yêu cầu gửi dữ liệu đã hoàn tất. Vui lòng kiểm tra Google Sheet.');
+
+            } catch (error) {
+                // Lỗi CORS thường xuất hiện ở đây nhưng không có nghĩa là dữ liệu không được gửi.
+                // Tuy nhiên, các lỗi mạng khác (như sai URL) sẽ được bắt ở đây.
+                console.error('Đã xảy ra lỗi khi gửi dữ liệu:', error);
+                console.error('Lưu ý: Lỗi CORS (Cross-Origin Resource Sharing) có thể xuất hiện ngay cả khi dữ liệu đã được gửi thành công. Vui lòng kiểm tra lại Google Sheet và chắc chắn rằng bạn đã triển khai Apps Script với quyền truy cập cho "Anyone".');
+            }
+        }
+
+    </script>
+</body>
+
+</html>
+
